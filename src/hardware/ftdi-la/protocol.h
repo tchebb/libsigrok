@@ -29,6 +29,8 @@
 
 #define LOG_PREFIX "ftdi-la"
 
+#define CHANNELS_PER_IFACE 8
+
 struct ftdi_chip_desc {
 	uint16_t vendor;
 	uint16_t product;
@@ -39,11 +41,12 @@ struct ftdi_chip_desc {
 	 * has a single one (e.g. FT232H).
 	 */
 	gboolean multi_iface;
+	uint8_t num_ifaces; /* No effect if multi_iface is FALSE. */
 
 	uint64_t base_clock;
 	uint64_t bitbang_divisor;
 
-	char *channel_names[];
+	char *channel_names[][CHANNELS_PER_IFACE];
 };
 
 struct dev_context {
