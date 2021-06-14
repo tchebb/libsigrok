@@ -31,6 +31,12 @@
 
 #define CHANNELS_PER_IFACE 8
 
+/*
+ * Number of interfaces on largest supported chip. Used to size arrays of
+ * per-interface parameters.
+ */
+#define MAX_IFACES 4
+
 struct ftdi_chip_desc {
 	uint16_t vendor;
 	uint16_t product;
@@ -45,6 +51,7 @@ struct ftdi_chip_desc {
 
 	uint64_t base_clock;
 	uint64_t bitbang_divisor;
+	uint64_t max_sample_rates[MAX_IFACES];
 
 	char *channel_names[][CHANNELS_PER_IFACE];
 };
