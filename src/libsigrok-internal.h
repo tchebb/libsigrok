@@ -1095,6 +1095,24 @@ static inline void write_dblle_inc(uint8_t **p, double x)
 	*p += sizeof(x);
 }
 
+/*
+ * Divide x by d, rounding up instead of down in case there's a remainder. x
+ * and d must both be positive.
+ */
+#define DIV_ROUND_UP(x, d) (((x) + (d) - 1) / (d))
+
+/*
+ * Divide x by d, rounding to the nearest integer result. x and d must both be
+ * positive.
+ */
+#define DIV_ROUND_CLOSEST(x, d) (((x) + ((d) / 2)) / (d))
+
+/*
+ * Calculate the integer mean of a and b using integer division. Prioritizes
+ * speed over accurate rounding, so best used when a and b are both large.
+ */
+#define AVG(a, b) (((a) + (b)) / 2)
+
 /* Portability fixes for FreeBSD. */
 #ifdef __FreeBSD__
 #define LIBUSB_CLASS_APPLICATION 0xfe
