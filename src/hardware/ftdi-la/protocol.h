@@ -17,8 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef LIBSIGROK_HARDWARE_FTID_LA_PROTOCOL_H
-#define LIBSIGROK_HARDWARE_FTID_LA_PROTOCOL_H
+#ifndef LIBSIGROK_HARDWARE_FTDI_LA_PROTOCOL_H
+#define LIBSIGROK_HARDWARE_FTDI_LA_PROTOCOL_H
 
 #include <stdint.h>
 #include <glib.h>
