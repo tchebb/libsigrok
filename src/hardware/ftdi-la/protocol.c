@@ -49,8 +49,8 @@ SR_PRIV int ftdi_la_set_samplerate(struct dev_context *devc)
 	ret = ftdi_set_baudrate(devc->ftdic,
 			devc->cur_samplerate / devc->desc->samplerate_div);
 	if (ret < 0) {
-		sr_err("Failed to set baudrate (%d): %s.", devc->cur_samplerate,
-		       ftdi_get_error_string(devc->ftdic));
+		sr_err("Failed to set baudrate (%" PRIu64 "): %s.",
+		       devc->cur_samplerate, ftdi_get_error_string(devc->ftdic));
 		return SR_ERR;
 	}
 	return SR_OK;

@@ -41,7 +41,7 @@ struct dev_context {
 	const struct ftdi_chip_desc *desc;
 
 	uint64_t limit_samples;
-	uint32_t cur_samplerate;
+	uint64_t cur_samplerate;
 
 	unsigned char *data_buf;
 	uint64_t samples_sent;
